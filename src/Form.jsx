@@ -7,12 +7,12 @@ const DatePicker = DatePickerModule.default || DatePickerModule;
 
 export const Form = () => {
   const [destination, setDestination] = useState("Madrid, España (MAD)");
-  const [isRoundTrip, setRoundTrip] = useState(true);
-  const [departDate, setDepartDate] = useState(new Date());
-  const [returnDate, setReturnDate] = useState(new Date());
+  const [isRoundTrip, setIsRoundTrip] = useState(true);
+  const [departDate, setDepartDate] = useState(() => new Date());
+  const [returnDate, setReturnDate] = useState(() => new Date());
   const [passengerName, setPassengerName] = useState("Tu Nombre");
   const [passengerBirthday, setPassengerBirthday] = useState(
-    new Date(2010, 0, 1)
+    () => new Date(2010, 0, 1)
   );
   const [numPassengers, setNumPassengers] = useState(1);
   const [numBags, setNumBags] = useState(1);
@@ -82,7 +82,7 @@ export const Form = () => {
                   name="oneWay"
                   value={isRoundTrip === false}
                   checked={isRoundTrip === false}
-                  onChange={event => setRoundTrip(false)}
+                  onChange={() => setIsRoundTrip(false)}
                 />
                 Solo ida
               </label>
@@ -92,7 +92,7 @@ export const Form = () => {
                   name="roundTrip"
                   value={isRoundTrip === true}
                   checked={isRoundTrip === true}
-                  onChange={event => setRoundTrip(true)}
+                  onChange={() => setIsRoundTrip(true)}
                 />
                 Ida y vuelta
               </label>
